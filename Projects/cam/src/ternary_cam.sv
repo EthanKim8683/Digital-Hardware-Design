@@ -22,7 +22,7 @@ module ternary_cam #(
   logic [SIZE-1:0] match;
   always_comb begin
     for (int i = 0; i < SIZE; i++) begin
-      match[i] = valid[i] & ((data[i] & mask[i]) == (rd_data & mask[i]));
+      match[i] = valid[i] && (data[i] & mask[i]) == (rd_data & mask[i]);
     end
   end
   logic [ADDR_SIZE-1:0] match_addr;
@@ -34,7 +34,7 @@ module ternary_cam #(
   );
 
   always_ff @(posedge clk) begin
-    if (~rst_n) begin
+    if (!rst_n) begin
       valid <= 0;
       if (rd_en) begin
         rd_valid <= 0;

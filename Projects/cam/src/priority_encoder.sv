@@ -7,11 +7,11 @@ module priority_encoder #(
     output logic valid
 );
   always_comb begin
-    out   = ADDR_SIZE'(0);
+    out   = 0;
     valid = 0;
     for (int i = SIZE - 1; i >= 0; i--) begin
       if (in[i]) begin
-        out   = ADDR_SIZE'(i);
+        out   = i;
         valid = 1;
       end
     end

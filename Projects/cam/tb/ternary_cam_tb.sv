@@ -22,7 +22,7 @@ module ternary_cam_tb;
   end
   always begin
     #5;
-    clk = ~clk;
+    clk = !clk;
   end
 
   task automatic reset();
