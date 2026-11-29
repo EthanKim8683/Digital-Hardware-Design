@@ -1,6 +1,6 @@
-module top_module(
+module top_module (
     output zero
-);// Module body starts after semicolon
-	assign zero = 0;
+);  // Module body starts after semicolon
+  assign zero = 0;
 endmodule
 

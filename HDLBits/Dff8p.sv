@@ -4,12 +4,12 @@ module top_module (
     input [7:0] d,
     output [7:0] q
 );
-    always @(negedge clk) begin
-        if (reset) begin
-            q <= 'h34;
-        end else begin
-            q <= d;
-        end
+  always @(negedge clk) begin
+    if (reset) begin
+      q <= 'h34;
+    end else begin
+      q <= d;
     end
+  end
 endmodule
 
